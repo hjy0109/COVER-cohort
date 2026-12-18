@@ -1,0 +1,13 @@
+# Model adaptation profiles (python run_cover.py ... --model-profile <name>).
+# gptoss20b was used for gpt-oss-20b with COVER and with every baseline; GLM-5.3-Flash was run without a profile.
+gptoss20b:
+  json_robust: true            # fallback JSON parser
+  step_anchor: true            # code generation sees the step text itself, planner restatement second
+  pandas_idioms: true          # pandas 2.x rules and skeleton in code generation and repair
+  critic_trace_note: true      # L2: how to read framework lines and clinical-text steps
+  sql_idioms: true             # SQL rules for the SQL-based baselines
+  error_hints: true            # L1: fix hint appended to common pandas errors
+  repair_focus: true           # L1: error repeated in the user turn; identical repairs are pointed out
+  exec_timeout_s: 900          # L1: time limit for generated code, in seconds
+  harmony_clean: true          # keep only the final channel of a gpt-oss reply
+  reasoning_extra_tokens: 8192 # output budget for the reasoning channel, added to every call

@@ -1,0 +1,65 @@
+# COVER configuration. Relative paths are resolved from the working directory.
+runs_root: ./runs            # with real EHR data: patient-level outputs and report text, never publish
+
+backends:                    # any OpenAI-compatible endpoint; COVER_LLM_BASE_URL overrides base_url
+  glm:
+    base_url: http://localhost:8000/v1
+    model: GLM-5.3-Flash     # name under which the endpoint serves the model
+    api_key_env: COVER_LLM_API_KEY
+    temperature: 0.0
+    top_p: 1.0
+    extra_body: {}
+    timeout: 600             # seconds
+    max_attempts: 8
+  gptoss:                    # configs/serve_gptoss_vllm.sh; use with --model-profile gptoss20b
+    base_url: http://localhost:8000/v1
+    model: gpt-oss-20b
+    api_key_env: null
+    temperature: 0.0
+    top_p: 1.0
+    extra_body:
+      reasoning_effort: medium
+    timeout: 900
+    max_attempts: 6
+
+agent:
+  l1_retry_limit: 3          # execution verification: repairs per subtask
+  l2_max_retry: 2            # definition verification: reruns, i.e. at most 3 attempts
+  max_tokens_json: 2048
+  max_tokens_code: 4096
+
+notes:                       # clinical-text path
+  chunk_size: 1000
+  chunk_overlap: 100
+  top_k: 2
+  embedding_model: Qwen/Qwen3-Embedding-0.6B
+  embedding_device: cuda
+  embedding_batch_size: 32
+  embedding_cache: ./cache/embeddings   # derived from report text, never publish
+  judge_max_tokens: 256
+  workers: 16                # parallel judge requests
+
+data:                        # file names are examples; columns are described in README.md (Input data)
+  root: ./data
+  diagnosis_records: diagnosis_records.csv
+  diagnosis_records_full: diagnosis_records_full.csv
+  lab: laboratory.csv
+  medication: medication.csv
+  blood_pressure: blood_pressure.csv
+  stroke: stroke_records.csv
+  statin: statin_prescriptions.csv
+  reports:
+    cag: cag_reports.csv
+    ccta: ccta_reports.csv
+    pci: pci_reports.csv
+  cabg: cabg_records.csv
+  ldlc_test_code: LDLC_TEST_CODE   # TEST_CODE_COLUMN value of measured LDL-C in the laboratory table
+  test_names:                      # TEST_NAME_COLUMN text (case-insensitive substring) of the tests of calculated LDL-C
+    total_cholesterol: TOTAL_CHOLESTEROL_TEST_NAME
+    hdl_cholesterol: HDL_TEST_NAME
+    triglyceride: TRIGLYCERIDE_TEST_NAME
+  entry_visit_max: "2019-12-31"
+  entry_discharge_max: "2020-12-31"
+
+evaluation:
+  reference: ./data/reference_cohort.csv   # null: no evaluation

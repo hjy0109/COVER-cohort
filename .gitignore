@@ -1,0 +1,30 @@
+# Data, runs and caches contain or derive from patient data. Never commit them.
+data/
+runs/
+cache/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.pkl
+*.pickle
+*.parquet
+*.feather
+*.npz
+*.npy
+*.jsonl
+*.db
+*.duckdb
+*.log
+*.ipynb
+
+# Secrets and local settings
+.env
+*.key
+*key*.txt
+config/local*.yaml
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
