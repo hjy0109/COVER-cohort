@@ -8,8 +8,9 @@ executed logic with the original criterion.
 This repository contains the code and prompts of COVER and of the four baseline methods it was compared with: LLM2SQL,
 Self-Debugging, DIN-SQL and EHRAgent.
 
-**No patient data are included.** Every table name, column name, coded value and cohort label is a placeholder
-(`PATIENT_ID_COLUMN`, `DIAGNOSIS_TABLE`, `SUBGROUP_1`, ...).
+**No patient data are included.** Institution-specific table names, column names, coded values, and cohort labels have
+been replaced with generic placeholders (`PATIENT_ID_COLUMN`, `DIAGNOSIS_TABLE`, `SUBGROUP_1`, ...). Clinical definitions
+and publicly available diagnostic codes have been retained.
 
 ## Contents
 
@@ -144,7 +145,3 @@ Apart from these points, the requests sent to the LLM and the resulting cohorts 
 when both were run on the same synthetic data with scripted LLM replies.
 
 The reference cohort, the study-level outcome analysis and all results are outside the scope of this repository.
-
-## Data availability, license and citation
-
-To be completed before release.
